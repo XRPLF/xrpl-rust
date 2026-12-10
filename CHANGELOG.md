@@ -34,8 +34,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The `PathSet` binary codec now understands the MPT path step type bit (`0x40`, `rippled`'s `STPathElement::TypeMpt`) and reads the 24-byte issuance id that follows it, exposed as `mpt_issuance_id` to match `Issue`, `Amount`, and xrpl.js.
+- `BinaryParser::read` now bounds-checks before slicing, returning `UnexpectedParserSkipOverflow` for a field whose declared length runs past the end of the input.
+- A `0x00` or `0xFF` byte where a path step is expected now terminates the path rather than being read as a zero-field step, and an empty path is rejected on both the encode and decode paths, matching `rippled`'s `"empty path"`. A path step carrying none of the four encodable keys is likewise rejected with `XRPLBinaryCodecException::EmptyPathStep` rather than encoded as the single `0x00` byte that ends a path set.
+- **Behaviour change:** a path step type byte carrying any bit outside `TypeAll` (`0x01 | 0x10 | 0x20 | 0x40`) is now rejected with `XRPLBinaryCodecException::UnknownPathStepType` instead of being silently skipped, and `Currency` combined with MPT is rejected with `MutuallyExclusivePathStepFields`. `Issuer` combined with MPT is accepted, matching `rippled`, which reads the issuance id followed by the issuer.
 - `SubmissionTimeout` `Display` text no longer claims the validated ledger sequence is "greater than" the `LastLedgerSequence` — the retry-cap path can fire while `validated < last`, and the after-loop path also fires on the equality case. Reworded to focus on the outcome (`Transaction not validated before LastLedgerSequence Y (latest validated ledger: X)`) so both paths render correctly.
 - secp256k1 secret-key range check now uses libsecp256k1's constant-time `SecretKey::from_byte_array` instead of `crypto-bigint`, and correctly rejects a candidate equal to the curve order. Removes the direct `crypto-bigint` dependency ([RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387)).
+- Upgraded `ed25519-dalek` from 2.x to 3.0, which moves `curve25519-dalek` from 4.1.3 to 5.1+ and picks up the fix for the scalar multiplication bug in its AVX-512 backend ([RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620)). `curve25519-dalek` 5.1 is also required directly, because `ed25519-dalek` 3.0 on its own still accepts the affected 5.0.0. Ed25519 key derivation, signatures and verification are unchanged. `ed25519-dalek` 3.0 requires Rust 1.85 or later, and the `From<ed25519_dalek::ed25519::Error>` impl on `XRPLKeypairsException` now refers to the `ed25519` 3.x error type.
 
 ## [[v1.3.0]]
 
