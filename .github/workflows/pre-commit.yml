@@ -1,0 +1,26 @@
+name: Run pre-commit hooks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-hooks:
+    uses: XRPLF/actions/.github/workflows/pre-commit.yml@7a72fb65e893860c516215261572cdaf95b8705e
+    with:
+      runs_on: ubuntu-latest
+      container: '{ "image": "ghcr.io/xrplf/xrpld/pre-commit:sha-d3a71b2" }'
+      # The Rust hooks use stable Rust, as `build_and_lint.yml` does. The image
+      # sets no default toolchain and has no C compiler or OpenSSL headers for
+      # build scripts.
+      setup_command: >-
+        rustup default stable &&
+        rustup component add rustfmt clippy &&
+        apt-get update &&
+        apt-get install -y --no-install-recommends gcc libc6-dev pkg-config libssl-dev
