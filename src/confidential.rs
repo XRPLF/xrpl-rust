@@ -75,6 +75,8 @@ pub enum ConfidentialAssemblyError {
     },
 }
 
+impl alloc::error::Error for ConfidentialAssemblyError {}
+
 type Result<T> = core::result::Result<T, ConfidentialAssemblyError>;
 
 fn account_id(address: &str) -> Result<AccountId> {
@@ -791,6 +793,12 @@ mod tests {
 
     const ACCOUNT: &str = "rsA2LpzuawewSBQXkiju3YQTMzW13pAAdW";
     const ISSUANCE: &str = "0000012FFD9EE5DA93AC614B4DB94D7E0FCE415CA51BED47";
+
+    #[test]
+    fn assembly_error_implements_std_error() {
+        fn assert_error<E: std::error::Error + Send + Sync + 'static>() {}
+        assert_error::<ConfidentialAssemblyError>();
+    }
 
     #[test]
     fn decrypt_balance_roundtrip() {

@@ -62,6 +62,9 @@ pub enum XRPLHelperException {
     UrlParseError(#[from] url::ParseError),
 }
 
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLHelperException {}
+
 impl From<serde_json::Error> for XRPLHelperException {
     fn from(error: serde_json::Error) -> Self {
         XRPLHelperException::XRPLSerdeJsonError(XRPLSerdeJsonError::SerdeJsonError(error))
@@ -78,5 +81,34 @@ impl From<XRPLSubmitAndWaitException> for XRPLHelperException {
         XRPLHelperException::XRPLTransactionHelperError(
             XRPLTransactionHelperException::XRPLSubmitAndWaitError(error),
         )
+    }
+}
+
+#[cfg(all(test, feature = "std", feature = "helpers", feature = "json-rpc"))]
+mod tests {
+    use super::*;
+    use crate::asynch::clients::XRPLJsonRpcException;
+    use crate::models::results::exceptions::XRPLResultException;
+    use crate::models::transactions::exceptions::XRPLXChainModifyBridgeException;
+    use crate::utils::exceptions::XRPLNFTIdException;
+
+    /// `?` into `anyhow::Error` or `Box<dyn Error + Send + Sync>` needs these bounds.
+    fn assert_error<E: std::error::Error + Send + Sync + 'static>() {}
+
+    #[test]
+    fn exceptions_implement_std_error() {
+        assert_error::<XRPLHelperException>();
+        assert_error::<XRPLWalletException>();
+        assert_error::<XRPLFaucetException>();
+        assert_error::<XRPLTransactionHelperException>();
+        assert_error::<XRPLSubmitAndWaitException>();
+        assert_error::<XRPLSignTransactionException>();
+        assert_error::<XRPLMultisignException>();
+        assert_error::<XRPLTransactionFieldException>();
+        assert_error::<XRPLXChainModifyBridgeException>();
+        assert_error::<XRPLResultException>();
+        assert_error::<XRPLNFTIdException>();
+        assert_error::<XRPLJsonRpcException>();
+        assert_error::<XRPLSerdeJsonError>();
     }
 }

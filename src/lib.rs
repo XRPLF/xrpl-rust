@@ -113,6 +113,9 @@ pub enum XRPLSerdeJsonError {
     },
 }
 
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLSerdeJsonError {}
+
 impl Display for XRPLSerdeJsonError {
     fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
         match self {

@@ -12,3 +12,6 @@ pub enum XRPLFaucetException {
     #[error("Funding request timed out.")]
     FundingTimeout,
 }
+
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLFaucetException {}

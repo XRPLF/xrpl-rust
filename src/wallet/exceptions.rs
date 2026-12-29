@@ -10,3 +10,6 @@ pub enum XRPLWalletException {
     #[error("XRPL Core error: {0}")]
     XRPLCoreError(#[from] XRPLCoreException),
 }
+
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLWalletException {}
