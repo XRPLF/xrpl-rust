@@ -88,6 +88,9 @@ pub enum XRPLNFTIdException {
     InvalidNFTIdLength { expected: usize, found: usize },
 }
 
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLNFTIdException {}
+
 #[derive(Debug, Clone, PartialEq, Error)]
 #[non_exhaustive]
 pub enum XRPLXChainClaimIdException {

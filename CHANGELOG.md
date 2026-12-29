@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Every public error type now implements `std::error::Error` when the `std` feature is on, so `?` converts it into `anyhow::Error` or `Box<dyn Error>`. This was missing for `ConfidentialAssemblyError`, `XRPLHelperException`, `XRPLWalletException` and 12 others ([#390](https://github.com/XRPLF/xrpl-rust/issues/390)).
 - The `PathSet` binary codec now understands the MPT path step type bit (`0x40`, `rippled`'s `STPathElement::TypeMpt`) and reads the 24-byte issuance id that follows it, exposed as `mpt_issuance_id` to match `Issue`, `Amount`, and xrpl.js.
 - `BinaryParser::read` now bounds-checks before slicing, returning `UnexpectedParserSkipOverflow` for a field whose declared length runs past the end of the input.
 - A `0x00` or `0xFF` byte where a path step is expected now terminates the path rather than being read as a zero-field step, and an empty path is rejected on both the encode and decode paths, matching `rippled`'s `"empty path"`. A path step carrying none of the four encodable keys is likewise rejected with `XRPLBinaryCodecException::EmptyPathStep` rather than encoded as the single `0x00` byte that ends a path set.

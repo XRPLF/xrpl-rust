@@ -48,6 +48,9 @@ pub enum XRPLTransactionFieldException {
     UnknownAccountField(String),
 }
 
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLTransactionFieldException {}
+
 #[derive(Debug, PartialEq, Error)]
 pub enum XRPLAccountSetException {
     /// A field can only be defined if a transaction flag is set.
@@ -209,6 +212,9 @@ pub enum XRPLXChainModifyBridgeException {
     #[error("Cannot have MinAccountCreateAmount if bridge is IOU-IOU")]
     CannotHaveMinAccountCreateAmount,
 }
+
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLXChainModifyBridgeException {}
 
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
 pub enum XRPLAMMCreateException {

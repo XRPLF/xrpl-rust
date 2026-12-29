@@ -370,6 +370,9 @@ pub enum CliError {
     Other(String),
 }
 
+#[cfg(feature = "std")]
+impl alloc::error::Error for CliError {}
+
 /// Helper function to parse a URL string with proper error handling
 #[cfg(feature = "std")]
 fn parse_url(url_str: &str) -> Result<url::Url, CliError> {

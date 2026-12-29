@@ -8,6 +8,9 @@ pub enum XRPLMultisignException {
     NoSigners,
 }
 
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLMultisignException {}
+
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
 #[non_exhaustive]
 pub enum XRPLSignTransactionException {
@@ -22,3 +25,6 @@ pub enum XRPLSignTransactionException {
     #[error("cannot combine counterparty signatures: {0}")]
     CombineCounterpartySigners(String),
 }
+
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLSignTransactionException {}

@@ -22,6 +22,9 @@ pub enum XRPLTransactionHelperException {
     XRPLSubmitAndWaitError(#[from] XRPLSubmitAndWaitException),
 }
 
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLTransactionHelperException {}
+
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
 #[non_exhaustive]
 pub enum XRPLSubmitAndWaitException {
@@ -65,6 +68,9 @@ pub enum XRPLSubmitAndWaitException {
     #[error("Expected field in the transaction metadata: {0}")]
     ExpectedFieldInTxMeta(String),
 }
+
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLSubmitAndWaitException {}
 
 #[cfg(test)]
 mod tests {

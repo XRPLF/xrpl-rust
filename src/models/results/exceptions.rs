@@ -17,3 +17,6 @@ pub enum XRPLResultException {
     #[error("Expected a XRPL Result model but got `XRPLOtherResult`: {0:?}.")]
     ExpectedResult(XRPLOtherResult),
 }
+
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLResultException {}

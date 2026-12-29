@@ -16,6 +16,9 @@ pub enum XRPLJsonRpcException {
     RequestError(String),
 }
 
+#[cfg(feature = "std")]
+impl alloc::error::Error for XRPLJsonRpcException {}
+
 impl XRPLJsonRpcException {
     /// Return a typed network error category, if this JSON-RPC failure is transport-related.
     pub fn network_error_kind(&self) -> Option<XRPLNetworkErrorKind> {
