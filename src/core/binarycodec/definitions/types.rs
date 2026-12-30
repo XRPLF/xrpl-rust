@@ -577,4 +577,60 @@ mod test {
         );
         assert!(get_ledger_entry_type_name(&9000).is_none());
     }
+
+    /// What changed when `definitions.json` was regenerated from rippled
+    /// 3.5.0: the new transaction types, ledger entry type, fields and result
+    /// codes, and the removal of `temTEMP_DISABLED`.
+    #[test]
+    fn test_rippled_3_5_0_definitions() {
+        for (name, code) in [
+            ("ConfidentialMPTMirrorUpdate", 92),
+            ("ConfidentialMPTHolderKeyUpdate", 93),
+            ("TransactionProposalCancel", 94),
+            ("TransactionProposalCreate", 95),
+        ] {
+            assert_eq!(get_transaction_type_code(name), Some(&code), "{name}");
+            assert_eq!(get_transaction_type_name(&code), Some(&name.to_string()));
+        }
+
+        assert_eq!(
+            get_ledger_entry_type_code("TransactionProposal"),
+            Some(&145)
+        );
+        assert_eq!(
+            get_ledger_entry_type_name(&145),
+            Some(&"TransactionProposal".to_string())
+        );
+
+        for (name, type_name, nth, is_vl_encoded) in [
+            ("RecoveryKey", "Blob", 48, true),
+            ("InitialIssuerEncryptionKey", "Blob", 49, true),
+            ("IssuerMirrorEncryptionKey", "Blob", 50, true),
+            ("ProposalID", "Hash256", 42, false),
+            ("ProposedTransaction", "STObject", 39, false),
+            ("SigningFor", "AccountID", 32, true),
+            ("AssetsDeployed", "Number", 19, false),
+            ("YieldUnrealized", "Number", 18, false),
+        ] {
+            let field = get_field_instance(name).unwrap_or_else(|| panic!("{name}"));
+            assert_eq!(field.associated_type, type_name, "{name}");
+            assert_eq!(field.nth, nth, "{name}");
+            assert_eq!(field.is_vl_encoded, is_vl_encoded, "{name}");
+            assert!(field.is_serialized, "{name}");
+            assert!(field.is_signing, "{name}");
+        }
+
+        for (name, code) in [
+            ("tefTEMP_DISABLED", -173),
+            ("tefEXCEEDS_LIMIT", -172),
+            ("terTICKET_RESERVED", -82),
+        ] {
+            assert_eq!(get_transaction_result_code(name), Some(&code), "{name}");
+            assert_eq!(get_transaction_result_name(&code), Some(&name.to_string()));
+        }
+
+        // Renamed to `tefTEMP_DISABLED` before any release carried it.
+        assert!(get_transaction_result_code("temTEMP_DISABLED").is_none());
+        assert!(get_transaction_result_name(&-246).is_none());
+    }
 }

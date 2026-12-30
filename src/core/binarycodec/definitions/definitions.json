@@ -1619,6 +1619,16 @@
       }
     ],
     [
+      "ProposalID",
+      {
+        "isSerialized": true,
+        "isSigningField": true,
+        "isVLEncoded": false,
+        "nth": 42,
+        "type": "Hash256"
+      }
+    ],
+    [
       "hash",
       {
         "isSerialized": false,
@@ -2359,6 +2369,36 @@
       }
     ],
     [
+      "RecoveryKey",
+      {
+        "isSerialized": true,
+        "isSigningField": true,
+        "isVLEncoded": true,
+        "nth": 48,
+        "type": "Blob"
+      }
+    ],
+    [
+      "InitialIssuerEncryptionKey",
+      {
+        "isSerialized": true,
+        "isSigningField": true,
+        "isVLEncoded": true,
+        "nth": 49,
+        "type": "Blob"
+      }
+    ],
+    [
+      "IssuerMirrorEncryptionKey",
+      {
+        "isSerialized": true,
+        "isSigningField": true,
+        "isVLEncoded": true,
+        "nth": 50,
+        "type": "Blob"
+      }
+    ],
+    [
       "Account",
       {
         "isSerialized": true,
@@ -2609,6 +2649,16 @@
       }
     ],
     [
+      "SigningFor",
+      {
+        "isSerialized": true,
+        "isSigningField": true,
+        "isVLEncoded": true,
+        "nth": 32,
+        "type": "AccountID"
+      }
+    ],
+    [
       "Number",
       {
         "isSerialized": true,
@@ -2775,6 +2825,26 @@
         "isSigningField": true,
         "isVLEncoded": false,
         "nth": 17,
+        "type": "Number"
+      }
+    ],
+    [
+      "YieldUnrealized",
+      {
+        "isSerialized": true,
+        "isSigningField": true,
+        "isVLEncoded": false,
+        "nth": 18,
+        "type": "Number"
+      }
+    ],
+    [
+      "AssetsDeployed",
+      {
+        "isSerialized": true,
+        "isSigningField": true,
+        "isVLEncoded": false,
+        "nth": 19,
         "type": "Number"
       }
     ],
@@ -3105,6 +3175,16 @@
         "isSigningField": false,
         "isVLEncoded": false,
         "nth": 38,
+        "type": "STObject"
+      }
+    ],
+    [
+      "ProposedTransaction",
+      {
+        "isSerialized": true,
+        "isSigningField": true,
+        "isVLEncoded": false,
+        "nth": 39,
         "type": "STObject"
       }
     ],
@@ -3728,6 +3808,9 @@
       "lsfLoanDefault": 65536,
       "lsfLoanImpaired": 131072,
       "lsfLoanOverpayment": 262144
+    },
+    "LoanBroker": {
+      "lsfLoanBrokerPrivate": 65536
     },
     "MPToken": {
       "lsfMPTAMM": 4,
@@ -4537,6 +4620,10 @@
       {
         "name": "CoverRateLiquidation",
         "optionality": 2
+      },
+      {
+        "name": "DomainID",
+        "optionality": 1
       }
     ],
     "MPToken": [
@@ -4597,7 +4684,15 @@
         "optionality": 1
       },
       {
+        "name": "IssuerMirrorEncryptionKey",
+        "optionality": 1
+      },
+      {
         "name": "HolderEncryptionKey",
+        "optionality": 1
+      },
+      {
+        "name": "RecoveryKey",
         "optionality": 1
       }
     ],
@@ -4672,6 +4767,10 @@
       },
       {
         "name": "AuditorKeyEpoch",
+        "optionality": 1
+      },
+      {
+        "name": "InitialIssuerEncryptionKey",
         "optionality": 1
       },
       {
@@ -5085,6 +5184,32 @@
         "optionality": 0
       }
     ],
+    "TransactionProposal": [
+      {
+        "name": "PreviousTxnID",
+        "optionality": 0
+      },
+      {
+        "name": "PreviousTxnLgrSeq",
+        "optionality": 0
+      },
+      {
+        "name": "Owner",
+        "optionality": 0
+      },
+      {
+        "name": "ProposedTransaction",
+        "optionality": 0
+      },
+      {
+        "name": "Expiration",
+        "optionality": 0
+      },
+      {
+        "name": "OwnerNode",
+        "optionality": 0
+      }
+    ],
     "Vault": [
       {
         "name": "PreviousTxnID",
@@ -5132,6 +5257,14 @@
       },
       {
         "name": "LossUnrealized",
+        "optionality": 2
+      },
+      {
+        "name": "YieldUnrealized",
+        "optionality": 2
+      },
+      {
+        "name": "AssetsDeployed",
         "optionality": 2
       },
       {
@@ -5280,6 +5413,7 @@
     "SignerList": 83,
     "Sponsorship": 144,
     "Ticket": 84,
+    "TransactionProposal": 145,
     "Vault": 132,
     "XChainOwnedClaimID": 113,
     "XChainOwnedCreateAccountClaimID": 116
@@ -5319,9 +5453,17 @@
       "tfOnlyOne": 131072,
       "tfUntilFailure": 262144
     },
+    "ConfidentialMPTHolderKeyUpdate": {
+      "tfCancelRecovery": 262144,
+      "tfHolderKeyRecovery": 131072,
+      "tfHolderKeyRotation": 65536
+    },
     "EnableAmendment": {
       "tfGotMajority": 65536,
       "tfLostMajority": 131072
+    },
+    "LoanBrokerSet": {
+      "tfLoanBrokerPrivate": 65536
     },
     "LoanManage": {
       "tfLoanDefault": 65536,
@@ -5757,9 +5899,53 @@
         "optionality": 0
       }
     ],
+    "ConfidentialMPTHolderKeyUpdate": [
+      {
+        "name": "MPTokenIssuanceID",
+        "optionality": 0
+      },
+      {
+        "name": "HolderEncryptionKey",
+        "optionality": 1
+      },
+      {
+        "name": "ConfidentialBalanceSpending",
+        "optionality": 1
+      },
+      {
+        "name": "ConfidentialBalanceInbox",
+        "optionality": 1
+      },
+      {
+        "name": "ZKProof",
+        "optionality": 1
+      }
+    ],
     "ConfidentialMPTMergeInbox": [
       {
         "name": "MPTokenIssuanceID",
+        "optionality": 0
+      }
+    ],
+    "ConfidentialMPTMirrorUpdate": [
+      {
+        "name": "MPTokenIssuanceID",
+        "optionality": 0
+      },
+      {
+        "name": "Holder",
+        "optionality": 1
+      },
+      {
+        "name": "IssuerEncryptedAmount",
+        "optionality": 1
+      },
+      {
+        "name": "AuditorEncryptedAmount",
+        "optionality": 1
+      },
+      {
+        "name": "ZKProof",
         "optionality": 0
       }
     ],
@@ -6063,6 +6249,10 @@
       },
       {
         "name": "CoverRateLiquidation",
+        "optionality": 1
+      },
+      {
+        "name": "DomainID",
         "optionality": 1
       }
     ],
@@ -6610,6 +6800,22 @@
         "optionality": 0
       }
     ],
+    "TransactionProposalCancel": [
+      {
+        "name": "ProposalID",
+        "optionality": 0
+      }
+    ],
+    "TransactionProposalCreate": [
+      {
+        "name": "ProposedTransaction",
+        "optionality": 0
+      },
+      {
+        "name": "Expiration",
+        "optionality": 0
+      }
+    ],
     "TrustSet": [
       {
         "name": "LimitAmount",
@@ -7122,6 +7328,7 @@
     "tefBAD_SIGNATURE": -186,
     "tefBYTECODE_NOT_INCLUDED": -174,
     "tefCREATED": -194,
+    "tefEXCEEDS_LIMIT": -172,
     "tefEXCEPTION": -193,
     "tefFAILURE": -199,
     "tefINTERNAL": -192,
@@ -7136,6 +7343,7 @@
     "tefNO_DST_PARTIAL": -177,
     "tefNO_TICKET": -180,
     "tefPAST_SEQ": -190,
+    "tefTEMP_DISABLED": -173,
     "tefTOO_BIG": -181,
     "tefWRONG_PRIOR": -189,
     "telBAD_DOMAIN": -398,
@@ -7200,7 +7408,6 @@
     "temREDUNDANT": -275,
     "temRIPPLE_EMPTY": -274,
     "temSEQ_AND_TICKET": -263,
-    "temTEMP_DISABLED": -246,
     "temUNCERTAIN": -265,
     "temUNKNOWN": -264,
     "temXCHAIN_BAD_PROOF": -259,
@@ -7226,6 +7433,7 @@
     "terPRE_TICKET": -88,
     "terQUEUED": -89,
     "terRETRY": -99,
+    "terTICKET_RESERVED": -82,
     "tesSUCCESS": 0
   },
   "TRANSACTION_TYPES": {
@@ -7246,7 +7454,9 @@
     "ConfidentialMPTClawback": 89,
     "ConfidentialMPTConvert": 85,
     "ConfidentialMPTConvertBack": 87,
+    "ConfidentialMPTHolderKeyUpdate": 93,
     "ConfidentialMPTMergeInbox": 86,
+    "ConfidentialMPTMirrorUpdate": 92,
     "ConfidentialMPTSend": 88,
     "CredentialAccept": 59,
     "CredentialCreate": 58,
@@ -7296,6 +7506,8 @@
     "SponsorshipSet": 91,
     "SponsorshipTransfer": 90,
     "TicketCreate": 10,
+    "TransactionProposalCancel": 94,
+    "TransactionProposalCreate": 95,
     "TrustSet": 20,
     "UNLModify": 102,
     "VaultClawback": 70,
@@ -7346,5 +7558,5 @@
     "Vector256": 19,
     "XChainBridge": 25
   },
-  "hash": "649F3CE0716C45E7C7DAD2158067DE7648279BDA4021762D2FFC3BA47C9238AE"
+  "hash": "E4538EC5BCAC8A5811C7DB7311A426E108C6545E7481652DE8F2A8FDC7425191"
 }

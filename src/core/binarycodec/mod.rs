@@ -225,6 +225,8 @@ mod test {
     mod binary_json_tests;
     #[path = "binary_serializer_tests.rs"]
     mod binary_serializer_tests;
+    #[path = "rippled_3_5_0_tests.rs"]
+    mod rippled_3_5_0_tests;
     #[path = "tx_encode_decode_tests.rs"]
     mod tx_encode_decode_tests;
     #[path = "x_address_tests.rs"]
